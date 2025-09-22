@@ -1,0 +1,13 @@
+<!doctype html><html><head><title>Register</title><link rel="stylesheet" href="/css/style.css"></head><body>
+<form class="auth" action="/register" method="post">
+  <h2>Register</h2>
+  <% if(messages.error) { %><div class="flash error"><%= messages.error[0] %></div><% } %>
+  <label>First name<input name="firstName"/></label>
+  <label>Last name<input name="lastName"/></label>
+  <label>Email<input name="email"/></label>
+  <label>Password<input type="password" name="password"/></label>
+  <label>Phone<input name="phone"/></label>
+  <button>Register</button>
+</form><script src="/socket.io/socket.io.js"></script>
+<script src="/app.js"></script>
+</body></html>

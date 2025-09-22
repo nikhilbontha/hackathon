@@ -1,0 +1,54 @@
+<!doctype html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="topbar">
+    <div class="logo">SMART_AI</div>
+    <div class="actions">
+        <a href="/" class="search-icon">🔍 <span>Search</span></a>
+        <a href="/profile" class="btn">Profile</a>
+        <a href="/logout" class="btn">Logout</a>
+    </div>
+</header>
+<main class="container">
+    <div class="dashboard-header">
+        <h2>Welcome, <%= user.firstName %></h2>
+    </div>
+
+    <div class="notifications-list">
+        <h3>Your Notifications</h3>
+        <ul>
+            <% user.notifications.forEach(n=>{ %>
+                <li>
+                    <div class="notification-content">
+                        <%= n.message %>
+                        <small><%= n.date.toDateString() %></small>
+                    </div>
+                </li>
+            <% }) %>
+        </ul>
+    </div>
+
+    <div class="wishlist">
+        <h3>Your Wishlist</h3>
+        <ul>
+            <% user.wishlist.forEach(w=>{ %>
+                <li>
+                    <div class="wishlist-item">
+                        <span class="title"><%= w.title %></span>
+                        <span class="platform"><%= w.platform %></span>
+                        <span class="price">₹<%= w.price %></span>
+                    </div>
+                </li>
+            <% }) %>
+        </ul>
+    </div>
+</main>
+</main>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/app.js"></script>
+</body></html>

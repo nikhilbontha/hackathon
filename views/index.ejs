@@ -1,0 +1,89 @@
+<!doctype html>
+<html>
+<head>
+  <title>Smart AI - Home</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/autocomplete.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+  <!-- Animated background shapes -->
+  <div class="shape"></div>
+  <div class="shape"></div>
+  <div class="shape"></div>
+  
+  <header class="topbar">
+    <div class="logo">SMART<span>_</span>AI</div>
+    <div class="actions">
+      <% if(!user){ %>
+        <a class="btn" href="/login">Login</a> <a class="btn btn-primary" href="/register">Register</a>
+      <% } else { %>
+        <a href="/dashboard"><img class="avatar" src="<%= user.profilePhoto || '/images/avatar.png' %>" /></a>
+      <% } %>
+    </div>
+  </header>
+
+  <main class="hero">
+    <div class="hero-content">
+      <h1 class="hero-title">One Search.<br/>All Your Bookings.</h1>
+      <p class="hero-subtitle">Why open 10 apps? Search once — compare & book instantly.</p>
+    <form action="/search" method="get" class="search-form">
+      <div class="search-3d">
+        <div class="search-inputs">
+          <div class="search-type">
+            <label>
+              <input type="radio" name="type" value="product" checked onchange="toggleSearchMode(this)"> Products
+            </label>
+            <label>
+              <input type="radio" name="type" value="bus" onchange="toggleSearchMode(this)"> Bus
+            </label>
+            <label>
+              <input type="radio" name="type" value="train" onchange="toggleSearchMode(this)"> Train
+            </label>
+            <label>
+              <input type="radio" name="type" value="flight" onchange="toggleSearchMode(this)"> Flight
+            </label>
+            <label>
+              <input type="radio" name="type" value="movie" onchange="toggleSearchMode(this)"> Movie
+            </label>
+          </div>
+          
+          <div id="productSearch">
+            <input name="q" placeholder="Search for products (e.g., Black Jeans 34)">
+          </div>
+          
+          <div id="travelSearch" style="display: none">
+            <input name="from" placeholder="From City" class="city-input">
+            <input name="to" placeholder="To City" class="city-input">
+            <input type="date" name="date" class="date-input" min="<%= new Date().toISOString().split('T')[0] %>" value="<%= new Date().toISOString().split('T')[0] %>">
+          </div>
+
+          <div id="movieSearch" style="display: none">
+            <input name="from" placeholder="Enter City" class="city-input">
+            <input type="date" name="date" class="date-input" min="<%= new Date().toISOString().split('T')[0] %>">
+          </div>
+        </div>
+        <button>Search</button>
+        <div class="plus" id="filterToggle">+</div>
+      </div>
+      <div class="filters" id="filters" hidden>
+        <label>Sort:
+          <select name="sort"><option value="relevance">Relevance</option><option value="price_asc">Price: Low→High</option><option value="price_desc">Price: High→Low</option></select>
+        </label>
+        <label>Rating:
+          <select name="rating"><option value="any">Any</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+        </label>
+      </div>
+    </form>
+    <p class="note">Demo scaffold — click search to see multi-source links and simulated results.</p>
+  </main>
+
+  <footer>© 2025 Nikhil Bontha</footer>
+  <script src="/js/main.js"></script>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

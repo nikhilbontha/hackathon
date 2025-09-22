@@ -1,0 +1,202 @@
+<!doctype html>
+<html>
+<head>
+    <title>Profile | Smart AI</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+<header class="topbar">
+    <div class="logo">SMART<span>_</span>AI</div>
+    <nav class="nav-links">
+        <a href="/">Travel</a>
+        <a href="/">Shopping</a>
+        <a href="/">Hotels</a>
+    </nav>
+    <div class="actions">
+        <div class="notification-bell">
+            <span class="notification-count">3</span>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 01-6 0v-1m6 0H9"></path></svg>
+        </div>
+        <div class="favorites-icon">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+        </div>
+        <a href="/logout" class="btn btn-primary">Logout</a>
+    </div>
+</header>
+
+<main class="profile-container">
+    <!-- Profile Overview Section -->
+    <div class="profile-header">
+        <div class="profile-overview">
+            <div class="profile-avatar">
+                <div class="avatar-container">
+                    <img src="<%= user.profilePhoto || '/images/avatar.png' %>" alt="Profile Photo" class="profile-image">
+                    <div class="avatar-overlay">
+                        <label for="profilePhoto" class="avatar-edit">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                                <path d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                            Change Photo
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="profile-info">
+                <h2><%= user.firstName %> <%= user.lastName %></h2>
+                <p class="user-email"><%= user.email %></p>
+                <div class="profile-badges">
+                    <span class="badge badge-premium">Premium Member</span>
+                    <span class="badge badge-verified">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        Verified
+                    </span>
+                </div>
+            </div>
+        </div>
+        <% if(messages.success) { %>
+            <div class="flash success"><%= messages.success[0] %></div>
+        <% } %>
+        
+        <div class="profile-grid">
+            <!-- Personal Information Form -->
+            <div class="profile-section main-info">
+                <form action="/profile" method="post" enctype="multipart/form-data">
+                    <input type="file" id="profilePhoto" name="profilePhoto" accept="image/*" style="display: none">
+                    
+                    <h3>Personal Information</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>First Name</label>
+                            <input name="firstName" value="<%= user.firstName %>" placeholder="Enter your first name"/>
+
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name</label>
+                            <input name="lastName" value="<%= user.lastName %>" placeholder="Enter your last name"/>
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Phone Number</label>
+                            <input name="phone" value="<%= user.phone %>" placeholder="Enter your phone number"/>
+                        </div>
+                        <div class="form-group">
+                            <label>Date of Birth</label>
+                            <input type="date" name="dob" value="<%= user.dob %>" />
+                        </div>
+                        <div class="form-group">
+                            <label>Gender</label>
+                            <select name="gender">
+                                <option value="">Prefer not to say</option>
+                                <option value="male" <%= user.gender === 'male' ? 'selected' : '' %>>Male</option>
+                                <option value="female" <%= user.gender === 'female' ? 'selected' : '' %>>Female</option>
+                            </select>
+                        </div>
+                    </div>
+                
+                    <!-- Address Section -->
+                    <h3>Address Information</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Pincode</label>
+                            <input name="pincode" value="<%= user.address && user.address.pincode %>" placeholder="Enter your pincode"/>
+                        </div>
+                        <div class="form-group">
+                            <label>City</label>
+                            <input name="city" value="<%= user.address && user.address.city %>" placeholder="Enter your city"/>
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Area</label>
+                            <input name="area" value="<%= user.address && user.address.area %>" placeholder="Enter your area"/>
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Landmark</label>
+                            <input name="landmark" value="<%= user.address && user.address.landmark %>" placeholder="Enter nearby landmark"/>
+                        </div>
+                        <div class="form-group">
+                            <label>State</label>
+                            <input name="state" value="<%= user.address && user.address.state %>" placeholder="Enter your state"/>
+                        </div>
+                        <div class="form-group">
+                            <label>Country</label>
+                            <input name="country" value="<%= user.address && user.address.country %>" placeholder="Enter your country"/>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary save-button">Save Changes</button>
+                </form>
+            </div>
+
+            <!-- Sidebar Information -->
+            <div class="profile-sidebar">
+                <!-- Payment Information -->
+                <div class="profile-section">
+                    <h3>Payment Info</h3>
+                    <div class="payment-info">
+                        <p class="label">UPI ID</p>
+                        <div class="upi-field">
+                            <input type="text" name="upi" value="<%= user.getUPI ? user.getUPI() : '' %>" placeholder="Enter your UPI ID" disabled/>
+                            <svg class="icon lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Preferences -->
+                <div class="profile-section">
+                    <h3>Preferences</h3>
+                    <div class="preferences">
+                        <label class="toggle-label">
+                            <input type="checkbox" checked>
+                            <span class="toggle-slider"></span>
+                            Push Notifications
+                        </label>
+                        <label class="toggle-label">
+                            <input type="checkbox" checked>
+                            <span class="toggle-slider"></span>
+                            Price Alerts
+                        </label>
+                        <label class="toggle-label">
+                            <input type="checkbox">
+                            <span class="toggle-slider"></span>
+                            Promotional Emails
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Account Stats -->
+                <div class="profile-section">
+                    <h3>Account Stats</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-value">₹2,450</span>
+                            <span class="stat-label">Total Savings</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">47</span>
+                            <span class="stat-label">Bookings Made</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">12</span>
+                            <span class="stat-label">Active Alerts</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">Jan 2024</span>
+                            <span class="stat-label">Member Since</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script src="/js/main.js"></script>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

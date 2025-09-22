@@ -1,0 +1,120 @@
+<!doctype html>
+<html>
+<head>
+  <title>Search results</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    .search-icon {
+      padding: 10px;
+      cursor: pointer;
+      font-size: 24px;
+      color: #fff;
+      text-decoration: none;
+      transition: transform 0.3s ease;
+    }
+    .search-icon:hover {
+      transform: scale(1.1);
+    }
+    .location-info {
+      background: rgba(255,255,255,0.05);
+      border-radius: 15px;
+      padding: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 30px;
+      border: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      animation: fadeIn 0.5s ease;
+    }
+    .location-info span {
+      font-weight: 600;
+      color: #94a3b8;
+    }
+    .search-header {
+      text-align: center;
+      margin-bottom: 2rem;
+      animation: fadeInUp 0.5s ease;
+    }
+    .search-header h2 {
+      font-size: 2rem;
+      background: linear-gradient(135deg, #fff, #94a3b8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 1rem;
+    }
+    .no-results {
+      text-align: center;
+      padding: 3rem;
+      background: rgba(255,255,255,0.03);
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.1);
+      animation: fadeIn 0.5s ease;
+    }
+    .no-results h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">SMART_AI</div>
+  <div class="actions">
+    <a href="/" class="search-icon">🔍 <span>New Search</span></a>
+    <a href="/dashboard" class="btn">Dashboard</a>
+    <a href="/logout" class="btn">Logout</a>
+  </div>
+</header>
+<main class="container">
+  <% if (isTicketSearch) { %>
+    <div class="location-info">
+      <span>From:</span> <%= source || 'Any location' %>
+      <span>To:</span> <%= destination || 'Any destination' %>
+    </div>
+  <% } else { %>
+    <h2>Results for: <%= source %></h2>
+  <% } %>
+  
+  <section class="platform-links">
+    <h3>Platform quick links</h3>
+    <ul>
+      <% links.forEach(l=>{ %>
+        <li><a target="_blank" href="<%= l.url %>"><%= l.platform %> - open search</a></li>
+      <% }) %>
+    </ul>
+  </section>
+
+  <section class="products">
+    <% if (products.length === 0) { %>
+      <div class="no-results">
+        <h3>No results found</h3>
+        <p>Try different search terms or filters</p>
+      </div>
+    <% } else { %>
+      <% products.forEach(p=>{ %>
+        <div class="card">
+          <div class="meta">
+            <h4><%= p.title %></h4>
+            <p>Platform: <%= p.platform %></p>
+            <% if (isTicketSearch) { %>
+              <p>Price: ₹<%= p.price %> | Available Seats: <%= p.stock %></p>
+              <p>Route: <%= p.source %> to <%= p.destination %></p>
+              <p>Departure: <%= new Date(p.departureDate).toLocaleDateString() %></p>
+            <% } else { %>
+              <p>Price: ₹<%= p.price %> | Stock: <%= p.stock %></p>
+            <% } %>
+            <a class="btn" href="<%= p.url %>" target="_blank">Open on <%= p.platform %></a>
+          </div>
+        </div>
+      <% }) %>
+    <% } %>
+  </section>
+</main>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
